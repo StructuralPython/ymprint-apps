@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=ym.schema.json
+# Data sources in this project (from riverside-footbridge.ymprint.yml):
+#   project =  project.yml
+#   DN01    <- DN01-deck-slab.yml: title, w_D, w_L
+#   loads   =  loads.xlsx
+#   members =  members.csv
+#   DN02    <- DN02-stringers.yml: title, R_A_D, R_A_L, R_B_D, R_B_L
+#   DN03    <- DN03-pier-bearings.yml: title, P_f
+#   DN04    <- DN04-pier-column.yml: title, P_f
+#   mr_calc <- lib/mr_calc.yml: title
+# Use them as {{ project }} in text, $project in blocks, and project in _py / _hc.
+
+_vars:
+  note_no: DN05
+  note_title: Basic bending
+  designer: Connor Ferster
+  date: 2026-12-17
+  # The title block's project fields, from project.yml.
+  name: "{{ project.name }}"
+  number: "{{ project.number }}"
+  client: "{{ project.client }}"
+
+# What later notes can read, as DN05.<name>.
+_export:
+  title: $note_title
+
+Basic bending:
+  - _py:      # forallpeople's structural units: mm, kN, MPa, ...
+      echo: false
+      source: |
+        import forallpeople as si
+        si.environment("structural", top_level=True)
+  - _hc: |
+      ## Inputs
+  - _include: mr_calc

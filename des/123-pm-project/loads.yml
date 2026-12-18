@@ -1,0 +1,13 @@
+# The data source `loads` (declared in 123-pm-project.ymprint.yml).
+# Documents read it as {{ loads }} or $loads; scripts with data("loads").
+residential:
+  D: 1.8 kPa
+  L: 1.9 kPa
+
+corridor:
+  D: 0.7 kPa
+  L: 4.8 kPa
+
+roof:
+  D: 1.4 kPa
+  S: 1.75 kPa

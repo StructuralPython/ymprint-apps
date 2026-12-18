@@ -1,0 +1,63 @@
+# yaml-language-server: $schema=ym.schema.json
+# Data sources in this project (from riverside-footbridge.ymprint.yml):
+#   project =  project.yml
+#   DN01    <- DN01-deck-slab.yml: title, w_D, w_L
+#   loads   =  loads.xlsx
+#   members =  members.csv
+#   DN02    <- DN02-stringers.yml: title, R_A_D, R_A_L, R_B_D, R_B_L
+#   DN03    <- DN03-pier-bearings.yml: title, P_f
+#   DN04    <- DN04-pier-column.yml: title, P_f
+#   mr_calc <- lib/mr_calc.yml: title
+#   DN05    <- DN05-basic_bending.yml: title
+# Use them as {{ project }} in text, $project in blocks, and project in _py / _hc.
+
+_vars:
+  note_no: DN06
+  note_title: New example
+  designer: Connor Ferster
+  date: 2026-12-17
+  # The title block's project fields, from project.yml.
+  name: "{{ project.name }}"
+  number: "{{ project.number }}"
+  client: "{{ project.client }}"
+
+# What later notes can read, as DN06.<name>.
+_export:
+  title: $note_title
+
+New example:
+  - _py:      # forallpeople's structural units: mm, kN, MPa, ...
+      echo: false
+      source: |
+        import forallpeople as si
+        si.environment("structural", top_level=True)
+  - _hc: |
+      ## Inputs
+  - _info: Just so you know. make you sure you don't miss this assumption
+  - _beam:
+      {
+        beam:
+          {
+            spans: [3000 mm, 4000 mm],
+            loads:
+              [
+                {
+                    dist:
+                      {
+                        mag1: 3 kN/m,
+                        mag2: 4.5 kN/m,
+                        loc1: 1000 mm,
+                        span_loc2: [1, 1000 mm],
+                        case: D
+                      }
+                  },
+                {point: {p: 20 kN, loc: 6 m, case: L}}
+              ],
+            load_combos: {forces: {ULS1: {D: 1.25, L: 1.5}, ULS2: {D: 0.9, L: 1.5}}},
+            results: [forces, reactions]
+          }
+      }
+  - _drawing:
+      source: _drawings/DN06-new_example-01.svg
+      namespace: connection
+  - _help: $connection

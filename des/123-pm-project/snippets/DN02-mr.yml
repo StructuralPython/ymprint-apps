@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../des.schema.json
+# Data sources in this project (from 123-pm-project.ymprint.yml):
+#   project          =  project.yml
+#   loads            =  loads.yml
+#   nordic_joists    =  nordic_i_joists.csv
+#   DN01             <- DN01-joists_max_span.yml: title
+#   nbcc_2020_combos =  nbcc_2020_combos.yml
+# Use them as {{ project }} in text, $project in blocks, and project in _py / _hc.
+_vars:
+  note_no: DN02
+  note_title: Mr
+  designer: Connor Ferster
+  date: 2026-12-13
+  # The title block's project fields, from project.yml.
+  name: "{{ project.name }}"
+  number: "{{ project.number }}"
+  client: "{{ project.client }}"
+
+# What later notes can read, as DN02.<name>.
+_export:
+  title: $note_title
+  m_r: $M_r
+
+Mr:
+  - _py:
+      # forallpeople's structural units: mm, kN, MPa, ...
+      echo: false
+      source: |
+        import forallpeople as si
+        si.environment("structural", top_level=True)
+  - _hc: |-
+      ## Inputs
+      phi = 0.9
+      b = 76 * mm
+      d = 140 * mm
+      F_b = 19.2 * MPa
+      S_x = b * d**2 / 6
+      M_r = phi * F_b

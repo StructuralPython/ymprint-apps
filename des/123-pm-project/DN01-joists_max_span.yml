@@ -1,0 +1,60 @@
+# Data sources in this project (from 123-pm-project.ymprint.yml):
+#   project       =  project.yml
+#   loads         =  loads.yml
+#   nordic_joists =  nordic_i_joists.csv
+#   nbcc_2020_combos = nbcc_2020_combos.yml
+# Use them as {{ project }} in text, $project in blocks, and project in _py / _hc.
+_vars:
+  note_no: DN01
+  note_title: Joists max span
+  designer: Connor Ferster
+  date: 2026-12-09
+  # The title block's project fields, from project.yml.
+  name: "{{ project.name }}"
+  number: "{{ project.number }}"
+  client: "{{ project.client }}"
+
+# What later notes can read, as DN01.<name>.
+_export:
+  title: $note_title
+
+Joists max span:
+  - >
+    Here is my note explainign the background fo the project and this is the
+    maximum. Thisi sthe continuation fo the sentence.
+  - _py:
+      # forallpeople's structural units: mm, kN, MPa, ...
+      echo: false
+      source: |
+        import forallpeople as si
+        si.environment("structural", top_level=True)
+        import pandas as pd
+
+  - _py:
+      echo: false
+      source: |
+        import pandas as pd
+        a = 3
+        b = 5
+        c = a + b
+  - _beam:
+      beam:
+        spans:
+          - 1200 mm
+          - 3000 mm
+        loads:
+          - pressure:
+              mag: 3.0 kPa
+              trib: 3.2 m
+              loc1: 600 mm
+              span_loc2:
+                - 1
+                - 1500 mm
+        results:
+          - forces
+          - reactions
+      namespace: b1
+  - >
+    {{ b1.reactions.by_node.0.uncased.Fy}} {{ b1.units.force }} Here is some
+    more text
+  - _hc: a = b1['reactions']['by_node'][0]['uncased']['Fy'] * kN

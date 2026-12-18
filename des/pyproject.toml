@@ -1,0 +1,23 @@
+[project]
+name = "des"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Connor Ferster", email = "connorferster@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "beamz9000[pycba,ymprint]>=0.11.0",
+    "forallpeople>=4.0.0",
+    "pandas>=3.1.2",
+    "pycba>=1.0.2",
+    "ymprint[beamz9000,hc,xlsx]>=0.22.0",
+]
+
+[project.scripts]
+des = "des.des:cli"
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"
